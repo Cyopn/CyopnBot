@@ -8,6 +8,7 @@ const {
 const { createEmbed } = require("./lib/functions.js");
 const fs = require("fs");
 const { MusicManager } = require("./lib/musicPlayer");
+const ytdlp = require("yt-dlp-exec");
 require("dotenv").config();
 const { token, prefix, port } = process.env;
 let command = new Collection();
@@ -182,4 +183,17 @@ player.events.on("error", (queue, error) => {
 	console.error("[MusicPlayerError]", error);
 });
 
-client.login(token);
+const startClient = async () => {
+	try {
+		const { stdout } = await ytdlp.exec(null, { update: true });
+		if (stdout.trim()) console.log(`[yt-dlp] ${stdout.trim()}`);
+	} catch (error) {
+		console.error("[yt-dlp] No se pudo comprobar la actualización; se usará la versión instalada.", error);
+	}
+
+	await client.login(token);
+};
+
+startClient().catch((error) => {
+	console.error("Error al iniciar el cliente de Discord", error);
+});
