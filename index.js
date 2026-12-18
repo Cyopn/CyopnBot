@@ -4,12 +4,19 @@ const {
 	Collection,
 	ActivityType,
 	EmbedBuilder,
+	ActionRowBuilder,
+	ButtonBuilder,
+	ButtonStyle,
+	ChannelType,
+	PermissionFlagsBits,
 } = require("discord.js");
 const { createEmbed } = require("./lib/functions.js");
 const fs = require("fs");
 const { MusicManager } = require("./lib/musicPlayer");
 const ytdlp = require("yt-dlp-exec");
 require("dotenv").config();
+const { startReminderScheduler } = require("./lib/reminderScheduler.js");
+const adminSettings = require("./database/adminSettings.js");
 const { token, prefix, port } = process.env;
 let command = new Collection();
 let alias = new Collection();
@@ -59,8 +66,29 @@ fs.readdir("./commands/", (err, files) => {
 
 const player = new MusicManager(client);
 
+const musicControlRow = (queue) =>
+	new ActionRowBuilder().addComponents(
+		new ButtonBuilder()
+			.setCustomId(`music:${queue.guildId}:${queue.controlToken}:toggle`)
+			.setLabel("Pausar / reanudar")
+			.setStyle(ButtonStyle.Secondary),
+		new ButtonBuilder()
+			.setCustomId(`music:${queue.guildId}:${queue.controlToken}:skip`)
+			.setLabel("Saltar")
+			.setStyle(ButtonStyle.Primary),
+		new ButtonBuilder()
+			.setCustomId(`music:${queue.guildId}:${queue.controlToken}:volume_down`)
+			.setLabel("-10%")
+			.setStyle(ButtonStyle.Secondary),
+		new ButtonBuilder()
+			.setCustomId(`music:${queue.guildId}:${queue.controlToken}:volume_up`)
+			.setLabel("+10%")
+			.setStyle(ButtonStyle.Secondary),
+	);
+
 client.once("clientReady", () => {
 	console.log("Cliente listo");
+	startReminderScheduler(client);
 	const guilds = client.guilds.cache.map((guild) => guild.name);
 	client.user.setPresence({
 		activities: [
@@ -71,6 +99,57 @@ client.once("clientReady", () => {
 		],
 		status: "dnd",
 	});
+});
+
+client.on("guildMemberAdd", async (member) => {
+	const autoroleId = adminSettings.get(member.guild.id, "autorole_id");
+	if (autoroleId) {
+		const role = member.guild.roles.cache.get(autoroleId);
+		const botMember = member.guild.members.me;
+		if (!role || !botMember) {
+			console.error(`[WelcomeAutoroleError:${member.guild.id}] El rol configurado ya no existe.`);
+		} else if (
+			!botMember.permissions.has(PermissionFlagsBits.ManageRoles) ||
+			role.managed ||
+			botMember.roles.highest.comparePositionTo(role) <= 0
+		) {
+			console.error(`[WelcomeAutoroleError:${member.guild.id}] El bot ya no puede asignar el rol configurado.`);
+		} else {
+			try {
+				await member.roles.add(role, "Autorol configurado para nuevos miembros");
+			} catch (error) {
+				console.error(`[WelcomeAutoroleError:${member.guild.id}]`, error);
+			}
+		}
+	}
+
+	const welcomeChannelId = adminSettings.get(member.guild.id, "welcome_channel_id");
+	if (!welcomeChannelId) return;
+
+	try {
+		const channel = await client.channels.fetch(welcomeChannelId);
+		if (
+			!channel ||
+			channel.guildId !== member.guild.id ||
+			![ChannelType.GuildText, ChannelType.GuildAnnouncement].includes(channel.type)
+		) {
+			throw new Error("El canal de bienvenida configurado ya no esta disponible.");
+		}
+
+		const template =
+			adminSettings.get(member.guild.id, "welcome_message") ||
+			"Bienvenido {user} a {server}. Ahora somos {memberCount}.";
+		const welcomeText = template
+			.replace(/\{user\}/gi, `${member}`)
+			.replace(/\{server\}/gi, member.guild.name)
+			.replace(/\{memberCount\}/gi, String(member.guild.memberCount));
+		await channel.send({
+			content: welcomeText,
+			allowedMentions: { parse: [], users: [member.id] },
+		});
+	} catch (error) {
+		console.error(`[WelcomeMessageError:${member.guild.id}]`, error);
+	}
 });
 
 client.on("messageCreate", (message) => {
@@ -117,12 +196,13 @@ client.on("voiceStateUpdate", async (oldState, newState) => {
 });
 
 player.events.on("playerStart", async (queue, track) => {
+	const controlToken = queue.controlToken;
 	let { author, duration, source, views, title, requestedBy, url } = track;
 	const requestedByText = requestedBy ? `<@${requestedBy}>` : "Desconocido";
 	let embed = new EmbedBuilder()
 		.setTitle(`Reproduciendo`)
 		.setDescription(
-			`Estas escuchando ${title} en el canal de voz ${queue.metadata.vc.name}.\nPedido por ${requestedByText}`,
+			`Estas escuchando ${title} en el canal de voz ${queue.metadata.vc.name}.\nPedido por ${requestedByText}\nRepeticion: ${queue.loopMode}.`,
 		)
 		.addFields(
 			{ name: "Autor", value: `${author}`, inline: true },
@@ -139,14 +219,103 @@ player.events.on("playerStart", async (queue, track) => {
 		const channel = queue.metadata.channel;
 		if (queue.nowPlayingMessageId && queue.nowPlayingChannelId === channel.id) {
 			const message = await channel.messages.fetch(queue.nowPlayingMessageId);
-			await message.edit({ embeds: [embed] });
+			await message.edit({ embeds: [embed], components: [musicControlRow(queue)] });
 			return;
 		}
 
-		const sent = await channel.send({ embeds: [embed] });
+		const sent = await channel.send({ embeds: [embed], components: [musicControlRow(queue)] });
+		if (queue.currentTrack !== track || queue.controlToken !== controlToken) {
+			await sent.delete();
+			return;
+		}
 		queue.nowPlayingMessageId = sent.id;
 		queue.nowPlayingChannelId = channel.id;
-	} catch {
+	} catch (error) {
+		console.error("[MusicPlayerNowPlayingError]", error);
+	}
+});
+
+player.events.on("queueEnd", async (queue) => {
+	const channelId = queue.nowPlayingChannelId;
+	const messageId = queue.nowPlayingMessageId;
+	queue.nowPlayingMessageId = null;
+	queue.nowPlayingChannelId = null;
+	if (!channelId || !messageId) return;
+
+	try {
+		const channel = await client.channels.fetch(channelId);
+		if (!channel || !channel.messages) {
+			throw new Error(`El canal ${channelId} no esta disponible para borrar el mensaje del reproductor.`);
+		}
+		const message = await channel.messages.fetch(messageId);
+		await message.delete();
+	} catch (error) {
+		console.error("[MusicPlayerNowPlayingDeleteError]", error);
+	}
+});
+
+client.on("interactionCreate", async (interaction) => {
+	if (!interaction.isButton() || !interaction.customId.startsWith("music:")) return;
+
+	try {
+		const [, guildId, controlToken, action] = interaction.customId.split(":");
+		const queue = player.getQueue(interaction.guildId);
+		if (!interaction.guild || guildId !== interaction.guildId || !queue || !queue.currentTrack) {
+			return interaction.reply({
+				content: "Estos controles ya no estan activos.",
+				ephemeral: true,
+			});
+		}
+		if (String(queue.controlToken) !== controlToken) {
+			return interaction.reply({
+				content: "Estos controles pertenecen a una cancion anterior.",
+				ephemeral: true,
+			});
+		}
+		const voiceState = interaction.guild.voiceStates.cache.get(interaction.user.id);
+		if (voiceState?.channelId !== queue.metadata.vc.id) {
+			return interaction.reply({
+				content: "Debes estar en el mismo canal de voz que el bot para usar estos controles.",
+				ephemeral: true,
+			});
+		}
+
+		let response;
+		switch (action) {
+			case "toggle":
+				response = player.isPaused(queue)
+					? player.resume(queue) && "Reproduccion reanudada."
+					: player.pause(queue) && "Reproduccion pausada.";
+				break;
+			case "skip":
+				response = player.skip(queue) && "Cancion omitida.";
+				break;
+			case "volume_down":
+				player.setVolume(queue, queue.volume - 10);
+				response = `Volumen: ${queue.volume}%.`;
+				break;
+			case "volume_up":
+				player.setVolume(queue, queue.volume + 10);
+				response = `Volumen: ${queue.volume}%.`;
+				break;
+			default:
+				response = null;
+		}
+
+		return interaction.reply({
+			content: response || "No se pudo aplicar esa accion.",
+			ephemeral: true,
+		});
+	} catch (error) {
+		console.error("[MusicControlError]", error);
+		const reply = {
+			content: "Ocurrio un error al usar los controles de musica.",
+			ephemeral: true,
+		};
+		if (interaction.replied || interaction.deferred) {
+			return interaction.followUp(reply);
+		}
+		return interaction.reply(reply);
 	}
 });
 
