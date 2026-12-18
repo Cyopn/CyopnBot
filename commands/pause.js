@@ -73,7 +73,7 @@ module.exports.run = async (client, message, args, player) => {
 module.exports.config = {
 	name: `pause`,
 	alias: [`ps`],
-	type: `misc`,
+	type: `music`,
 	description: `Pausa la reproduccion actual.`,
 	fulldesc: `Comando para pausar la reproduccion actual.`,
 };

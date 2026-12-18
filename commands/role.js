@@ -93,7 +93,7 @@ module.exports.run = async (client, message, args) => {
 module.exports.config = {
     name: "role",
     alias: ["rol"],
-    type: "misc",
+    type: "community",
     description: "Te asigna o retira un rol habilitado por el servidor.",
     fulldesc: "Uso: role add @rol|remove @rol. El rol debe ser autoasignable.",
 };

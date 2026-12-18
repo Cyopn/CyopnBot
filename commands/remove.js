@@ -95,7 +95,7 @@ module.exports.run = async (client, message, args, player) => {
 module.exports.config = {
     name: "remove",
     alias: ["quitar"],
-    type: "misc",
+    type: "music",
     description: "Quita una cancion de la cola usando su posicion.",
     fulldesc: "Uso: remove <posicion>. La cancion que esta sonando no se puede quitar de la cola.",
 };

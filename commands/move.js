@@ -96,7 +96,7 @@ module.exports.run = async (client, message, args, player) => {
 module.exports.config = {
     name: "move",
     alias: ["mover"],
-    type: "misc",
+    type: "music",
     description: "Cambia una cancion de posicion en la cola.",
     fulldesc: "Uso: move <posicion actual> <nueva posicion>. Ejemplo: move 4 1",
 };

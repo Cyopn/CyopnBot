@@ -98,7 +98,7 @@ module.exports.run = async (client, message, args) => {
 module.exports.config = {
     name: "selfrole",
     alias: ["rolesauto"],
-    type: "misc",
+    type: "admin",
     description: "Administra los roles que los miembros pueden autoasignarse.",
     fulldesc: "Requiere Administrar servidor. Usa selfrole add @rol|remove @rol|list.",
 };

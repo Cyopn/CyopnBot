@@ -134,7 +134,7 @@ module.exports.run = async (client, message, args) => {
 module.exports.config = {
     name: "communityconfig",
     alias: ["comunidadconfig"],
-    type: "misc",
+    type: "admin",
     description: "Configura canales de sugerencias y reportes.",
     fulldesc: "Requiere Administrar servidor. Usa communityconfig show|suggestions #canal|reports #canal|clear suggestions|reports.",
 };

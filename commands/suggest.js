@@ -87,7 +87,7 @@ module.exports.run = async (client, message, args) => {
 module.exports.config = {
     name: "suggest",
     alias: ["sugerir", "sugerencia"],
-    type: "misc",
+    type: "community",
     description: "Envia una sugerencia al canal comunitario configurado.",
     fulldesc: "Uso: suggest <idea>. Requiere que un administrador configure el canal de sugerencias.",
 };

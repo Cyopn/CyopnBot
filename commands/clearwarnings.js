@@ -54,7 +54,7 @@ module.exports.run = async (client, message) => {
 module.exports.config = {
     name: "clearwarnings",
     alias: ["limpiaradvertencias"],
-    type: "misc",
+    type: "moderation",
     description: "Elimina todas las advertencias de un miembro.",
     fulldesc: "Requiere Moderar miembros. Uso: clearwarnings @miembro.",
 };

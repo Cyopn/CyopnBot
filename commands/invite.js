@@ -18,7 +18,7 @@ module.exports.run = async (client, message, args) => {
 module.exports.config = {
 	name: `invite`,
 	alias: [`in`, `invitacion`],
-	type: `misc`,
+	type: `utility`,
 	description: `Obten la invitacion del bot.`,
 	fulldesc: `nose`,
 };

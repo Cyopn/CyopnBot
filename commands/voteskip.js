@@ -72,7 +72,7 @@ module.exports.run = async (client, message, args, player) => {
 module.exports.config = {
     name: "voteskip",
     alias: ["vsk"],
-    type: "misc",
+    type: "music",
     description: "Vota para saltar la cancion actual.",
     fulldesc: "La cancion se omite cuando vota al menos la mitad de las personas no bot en el canal de voz.",
 };

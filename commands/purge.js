@@ -88,7 +88,7 @@ module.exports.run = async (client, message, args) => {
 module.exports.config = {
     name: "purge",
     alias: ["clear", "limpiar"],
-    type: "misc",
+    type: "moderation",
     description: "Elimina entre 1 y 100 mensajes recientes.",
     fulldesc: "Requiere Gestionar mensajes. Uso: purge <1-100> [motivo].",
 };

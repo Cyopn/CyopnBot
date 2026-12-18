@@ -90,7 +90,7 @@ module.exports.run = async (client, message, args, player) => {
 module.exports.config = {
 	name: `nowplaying`,
 	alias: [`np`],
-	type: `misc`,
+	type: `music`,
 	description: `Muestra la cancion que se esta reproduciendo ahora.`,
 	fulldesc: `Comando que muestra la cancion que se esta reproduciendo ahora en el canal de voz donde te encuentras.`,
 };

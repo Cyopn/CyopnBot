@@ -99,7 +99,7 @@ module.exports.run = async (client, message, args, player) => {
 module.exports.config = {
 	name: `volume`,
 	alias: [`v`],
-	type: `misc`,
+	type: `music`,
 	description: `Cambiar el volumen del reproductor.`,
 	fulldesc: `Comando para cambiar el volumen del reproductor. El rango de volumen es de 0 a 100.`,
 };

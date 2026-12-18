@@ -123,7 +123,7 @@ module.exports.run = async (client, message, args, player) => {
 module.exports.config = {
 	name: `play`,
 	alias: [`p`],
-	type: `misc`,
+	type: `music`,
 	description: `Reporoduce una canción con su enlace o escribiendo una busqueda.`,
 	fulldesc: `Comando para reproducir una canción con su enlace (youtube, deezer, soundcloud, etc) o escribiendo una busqueda.`,
 };

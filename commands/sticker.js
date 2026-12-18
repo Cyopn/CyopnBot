@@ -71,7 +71,7 @@ module.exports.run = async (client, message, args) => {
 module.exports.config = {
 	name: `sticker`,
 	alias: [`s`],
-	type: `misc`,
+	type: `utility`,
 	description: `Crea un sticker en el servidor.`,
 	fulldesc: `COmnado para crear un sticker en el servidor proporcionando una imagen.`,
 };

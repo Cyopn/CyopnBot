@@ -80,7 +80,7 @@ module.exports.run = async (client, message, args, player) => {
 module.exports.config = {
     name: "loop",
     alias: ["repetir"],
-    type: "misc",
+    type: "music",
     description: "Repite la cancion actual o la cola.",
     fulldesc: "Uso: loop off | track | queue",
 };

@@ -65,7 +65,7 @@ module.exports.run = async (client, message, args) => {
 module.exports.config = {
     name: "warn",
     alias: ["advertir"],
-    type: "misc",
+    type: "moderation",
     description: "Registra una advertencia para un miembro.",
     fulldesc: "Requiere Moderar miembros. Uso: warn @miembro <motivo>.",
 };

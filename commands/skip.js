@@ -72,7 +72,7 @@ module.exports.run = async (client, message, args, player) => {
 module.exports.config = {
 	name: `skip`,
 	alias: [`sk`],
-	type: `misc`,
+	type: `music`,
 	description: `Salta a la siguiente cancion en la cola de reproduccion.`,
 	fulldesc: `Comando para saltar a la siguiente cancion en la cola de reproduccion en el canal de voz actual.`,
 };

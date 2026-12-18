@@ -82,7 +82,7 @@ module.exports.run = async (client, message, args) => {
 module.exports.config = {
     name: "poll",
     alias: ["encuesta"],
-    type: "misc",
+    type: "community",
     description: "Crea una encuesta por reacciones.",
     fulldesc: "Uso: poll <pregunta> | <opcion 1> | <opcion 2>. Admite hasta 10 opciones.",
 };

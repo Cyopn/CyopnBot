@@ -101,7 +101,7 @@ module.exports.run = async (client, message, args) => {
 module.exports.config = {
     name: "report",
     alias: ["reportar", "reporte"],
-    type: "misc",
+    type: "community",
     description: "Envia un reporte al canal privado del equipo.",
     fulldesc: "Uso: report <descripcion>. El reporte incluye tu identidad y el mensaje de origen.",
 };

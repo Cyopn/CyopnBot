@@ -72,7 +72,7 @@ module.exports.run = async (client, message, args, player) => {
 module.exports.config = {
 	name: `clearqueue`,
 	alias: [`cq`],
-	type: `misc`,
+	type: `music`,
 	description: `Limpia la cola de reproduccion.`,
 	fulldesc: `Comando para limpiar la cola de reproduccion en algun canal de voz.`,
 };

@@ -72,7 +72,7 @@ module.exports.run = async (client, message, args, player) => {
 module.exports.config = {
 	name: `resume`,
 	alias: [`rs`],
-	type: `misc`,
+	type: `music`,
 	description: `Continua con la reproduccion actual.`,
 	fulldesc: `Comando para continuar con la reproduccion actual en el canal de voz.`,
 };

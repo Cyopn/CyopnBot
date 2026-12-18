@@ -68,7 +68,7 @@ module.exports.run = async (client, message, args, player) => {
 module.exports.config = {
     name: `leave`,
     alias: [`dc`, `salir`],
-    type: `misc`,
+    type: `music`,
     description: `Hace que el bot salga del canal de voz actual.`,
     fulldesc: `Comando para sacar al bot del canal de voz y limpiar la cola de reproduccion.`,
 };

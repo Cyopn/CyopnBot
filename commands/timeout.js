@@ -117,7 +117,7 @@ module.exports.run = async (client, message, args) => {
 module.exports.config = {
     name: "timeout",
     alias: ["mute", "silenciar"],
-    type: "misc",
+    type: "moderation",
     description: "Aplica o retira un timeout de un miembro.",
     fulldesc: "Requiere Moderar miembros. Uso: timeout @miembro <10m|2h|1d|off> [motivo].",
 };

@@ -81,7 +81,7 @@ module.exports.run = async (client, message, args, player) => {
 module.exports.config = {
     name: "shuffle",
     alias: ["mezclar"],
-    type: "misc",
+    type: "music",
     description: "Mezcla las canciones que esperan en la cola.",
     fulldesc: "Mezcla aleatoriamente las canciones pendientes sin cambiar la cancion que esta sonando.",
 };

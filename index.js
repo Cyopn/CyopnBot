@@ -354,10 +354,8 @@ player.events.on("error", (queue, error) => {
 
 const startClient = async () => {
 	try {
-		const { stdout } = await ytdlp.exec(null, { update: true });
-		if (stdout.trim()) console.log(`[yt-dlp] ${stdout.trim()}`);
+		await ytdlp.exec(null, { update: true });
 	} catch (error) {
-		console.error("[yt-dlp] No se pudo comprobar la actualización; se usará la versión instalada.", error);
 	}
 
 	await client.login(token);

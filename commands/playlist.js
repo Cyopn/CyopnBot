@@ -138,7 +138,7 @@ module.exports.run = async (client, message, args, player) => {
 module.exports.config = {
     name: "playlist",
     alias: ["pl"],
-    type: "misc",
+    type: "music",
     description: "Guarda y administra playlists por servidor.",
     fulldesc: "Uso: playlist list | save <nombre> | load <nombre> | delete <nombre>",
 };

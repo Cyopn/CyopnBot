@@ -140,7 +140,7 @@ module.exports.run = async (client, message, args) => {
 module.exports.config = {
     name: "adminconfig",
     alias: ["configadmin"],
-    type: "misc",
+    type: "admin",
     description: "Configura logs, bienvenida y autorol.",
     fulldesc: "Requiere Administrar servidor. Usa adminconfig show para ver la configuracion.",
 };

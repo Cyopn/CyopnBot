@@ -251,7 +251,7 @@ module.exports.run = async (client, message, args, player) => {
 module.exports.config = {
     name: `tts`,
     alias: [`say`, `decir`, `speak`],
-    type: `misc`,
+    type: `music`,
     description: `Reproduce un mensaje TTS en el canal de voz actual.`,
     fulldesc: `Comando para convertir texto a voz en espanol/otros idiomas. Opciones: --lang, --persona, --sin-persona, skip, stop, langs. Si hay musica, se pausa para TTS y luego se reanuda automaticamente.`,
 };

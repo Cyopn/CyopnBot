@@ -62,7 +62,7 @@ module.exports.run = async (client, message, args) => {
 module.exports.config = {
     name: "modlog",
     alias: ["modlogs"],
-    type: "misc",
+    type: "moderation",
     description: "Consulta las acciones de moderacion recientes.",
     fulldesc: "Requiere Moderar miembros. Uso: modlog [cantidad], hasta 10 acciones.",
 };

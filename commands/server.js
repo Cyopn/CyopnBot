@@ -84,7 +84,7 @@ module.exports.run = async (client, message, args) => {
 module.exports.config = {
 	name: `server`,
 	alias: [`sr`],
-	type: `misc`,
+	type: `utility`,
 	description: `Muestra informacion del servidor.`,
 	fulldesc: `Comando para mostrar informacion del servidor donde se ejecuta.`,
 };

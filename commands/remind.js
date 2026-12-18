@@ -110,7 +110,7 @@ module.exports.run = async (client, message, args) => {
 module.exports.config = {
     name: "remind",
     alias: ["remindme", "recordar"],
-    type: "misc",
+    type: "community",
     description: "Programa, consulta o cancela recordatorios.",
     fulldesc: "Uso: remind <tiempo> <mensaje> | list | cancel <id>. El tiempo va de 1m a 30d.",
 };

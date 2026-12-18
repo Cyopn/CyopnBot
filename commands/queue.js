@@ -107,7 +107,7 @@ module.exports.run = async (client, message, args, player) => {
 module.exports.config = {
     name: "queue",
     alias: ["q", "cola"],
-    type: "misc",
+    type: "music",
     description: "Muestra la cola de reproduccion actual.",
     fulldesc: "Usa queue <pagina> para ver otras canciones. Muestra 10 canciones por pagina.",
 };
